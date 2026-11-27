@@ -7,6 +7,7 @@
 
 import { useState, useEffect } from "react";
 import { fetchPlants } from "../utils/api";
+import Pagination from "../components/Pagination";
 
 function PlantList() {
   /*
@@ -151,13 +152,14 @@ function PlantList() {
             setPage(1);
           }}
         >
-          <option value="">All Type</option>
+          <option value="">All Types</option>
           <option value="Indoor">Indoor</option>
           <option value="Outdoor">Outdoor</option>
           <option value="Herb">Herb</option>
           <option value="Succulent">Succulent</option>
         </select>
       </div>
+
       {loading && <p>Loading plants...</p>}
       {error && <div className="alert alert-danger">{error}</div>}
       {!loading && !error && plants.length === 0 && <p>No plants found.</p>}
@@ -179,6 +181,7 @@ function PlantList() {
           ))}
         </ul>
       )}
+      <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
     </div>
   );
 }

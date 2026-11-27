@@ -16,8 +16,13 @@ function App() {
 
   return (
     <div className="container py-4" style={{ maxWidth: 720 }}>
+      <header className="border-bottom pb-3 mb-4">
+        <h1>Laman Hijau</h1>
+        <p>Plants for your home and garden</p>
+      </header>
+
       {/* Your header and the PlantList component go here */}
-      <PlantList/>
+      <PlantList />
     </div>
   );
 }
