@@ -46,6 +46,7 @@ export async function fetchPlants({
   sort = "",
   page = 1,
   limit = 5,
+  sunlight = "",
 }) {
   //创建 URLSearchParams，URLSearchParams 是浏览器内置的工具，专门用来拼查询字符串。
   const params = new URLSearchParams();
@@ -62,6 +63,9 @@ export async function fetchPlants({
   }
   if (sort) {
     params.append("sort", sort);
+  }
+  if (sunlight) {
+    params.append("sunlight", sunlight);
   }
   /*为什么 page 不包在 if 里？
 因为 page 永远有值（默认 1）。即使不包 if，page 也不会是空字符串。而且后端默认 page=1，你显式传 page=1 也没问题，练习的自测列表也要求能看到 page=1*/

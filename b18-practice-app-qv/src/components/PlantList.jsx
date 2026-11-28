@@ -54,6 +54,7 @@ function PlantList() {
   const [page, setPage] = useState(1);
   const [sort, setSort] = useState("");
   const [limit, setLimit] = useState(5);
+  const [sunlight, setSunlight] = useState("");
 
   useEffect(() => {
     let ignore = false;
@@ -63,9 +64,17 @@ function PlantList() {
       setError(null);
 
       try {
-        const result = await fetchPlants({ search, type, page, sort, limit });
+        const result = await fetchPlants({
+          search,
+          type,
+          page,
+          sort,
+          limit,
+          sunlight,
+        });
         if (!ignore) {
           setPlants(result.data);
+          console.log(result.data);
           setTotalPages(result.totalPages);
         }
       } catch (err) {
@@ -89,7 +98,7 @@ function PlantList() {
     return () => {
       ignore = true;
     };
-  }, [search, type, page, sort, limit]);
+  }, [search, type, page, sort, limit, sunlight]);
 
   return (
     <div>
@@ -163,6 +172,25 @@ function PlantList() {
           <option value="Succulent">Succulent</option>
         </select>
       </div>
+
+      {/* Sunlight dropdown */}
+      <div className="mb-3">
+        <label className="form-label">Sunlight</label>
+        <select
+          className="form-select"
+          value={sunlight}
+          onChange={(e) => {
+            setSunlight(e.target.value);
+            setPage(1);
+          }}
+        >
+          <option value="">All sunlight</option>
+          <option value="Shade">Shade</option>
+          <option value="Partial shade">Partial Shade</option>
+          <option value="Full sun">Full sun</option>
+        </select>
+      </div>
+
       {/* Sorting dropdown */}
       <div className="mb-3">
         <label className="form-label">Sort by</label>

@@ -217,7 +217,7 @@ const plants = [
 // `totalPages` count only the plants that match.
 app.get("/plants", (req, res) => {
   let results = [...plants];
-  const { search, type } = req.query;
+  const { search, type, sunlight } = req.query;
 
   if (search) {
     const term = search.toLowerCase();
@@ -229,6 +229,13 @@ app.get("/plants", (req, res) => {
   if (type) {
     results = results.filter(
       (plant) => plant.type.toLowerCase() === type.toLowerCase(),
+    );
+  }
+
+  // sunglight filter logic (second filter)
+  if (sunlight) {
+    results = results.filter(
+      (plant) => plant.sunlight.toLowerCase() === sunlight.toLowerCase(),
     );
   }
 
