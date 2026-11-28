@@ -40,7 +40,13 @@ const API_URL = "http://localhost:5125";
 //async：因为里面要用 await fetch(...)。
 //fetchPlants：函数名，和 import 的名字必须一致。
 //({ search = "", type = "", page = 1 })：参数解构 + 默认值。
-export async function fetchPlants({ search = "", type = "", page = 1 }) {
+export async function fetchPlants({
+  search = "",
+  type = "",
+  sort = "",
+  page = 1,
+  limit = 5,
+}) {
   //创建 URLSearchParams，URLSearchParams 是浏览器内置的工具，专门用来拼查询字符串。
   const params = new URLSearchParams();
   /* 为什么 search 和 type 要包在 if 里？
@@ -54,9 +60,13 @@ export async function fetchPlants({ search = "", type = "", page = 1 }) {
   if (type) {
     params.append("type", type);
   }
+  if (sort) {
+    params.append("sort", sort);
+  }
   /*为什么 page 不包在 if 里？
 因为 page 永远有值（默认 1）。即使不包 if，page 也不会是空字符串。而且后端默认 page=1，你显式传 page=1 也没问题，练习的自测列表也要求能看到 page=1*/
   params.append("page", page);
+  params.append("limit", limit);
 
   //send  request to API_URL
   /* `${API_URL}/plants?${params.toString()}` → http://localhost:5125/plants?search=palm&page=1

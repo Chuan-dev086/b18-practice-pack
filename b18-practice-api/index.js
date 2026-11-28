@@ -232,6 +232,14 @@ app.get("/plants", (req, res) => {
     );
   }
 
+  // sort backend logic(new added)
+  const { sort } = req.query;
+  if (sort === "name") {
+    results.sort((a, b) => a.name.localeCompare(b.name));
+  } else if (sort === "price") {
+    results.sort((a, b) => a.price - b.price);
+  }
+
   const page = parseInt(req.query.page, 10) || 1;
   const limit = parseInt(req.query.limit, 10) || 5;
   const start = (page - 1) * limit;

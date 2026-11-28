@@ -52,6 +52,8 @@ function PlantList() {
   const [search, setSearch] = useState("");
   const [type, setType] = useState("");
   const [page, setPage] = useState(1);
+  const [sort, setSort] = useState("");
+  const [limit, setLimit] = useState(5);
 
   useEffect(() => {
     let ignore = false;
@@ -61,7 +63,7 @@ function PlantList() {
       setError(null);
 
       try {
-        const result = await fetchPlants({ search, type, page });
+        const result = await fetchPlants({ search, type, page, sort, limit });
         if (!ignore) {
           setPlants(result.data);
           setTotalPages(result.totalPages);
@@ -87,7 +89,7 @@ function PlantList() {
     return () => {
       ignore = true;
     };
-  }, [search, type, page]);
+  }, [search, type, page, sort, limit]);
 
   return (
     <div>
@@ -129,6 +131,7 @@ function PlantList() {
         Never filter, search or slice the plants in the browser. Send search,
         type and page to the API and show what comes back.
       */}
+      {/* Search bar */}
       <div className="mb-3">
         <label className="form-label">Search</label>
         <input
@@ -142,6 +145,7 @@ function PlantList() {
           }}
         />
       </div>
+      {/* Dropdown */}
       <div className="mb-3">
         <label className="form-label">Type</label>
         <select
@@ -152,14 +156,47 @@ function PlantList() {
             setPage(1);
           }}
         >
-          <option value="">All Types</option>
+          <option value="">All types</option>
           <option value="Indoor">Indoor</option>
           <option value="Outdoor">Outdoor</option>
           <option value="Herb">Herb</option>
           <option value="Succulent">Succulent</option>
         </select>
       </div>
+      {/* Sorting dropdown */}
+      <div className="mb-3">
+        <label className="form-label">Sort by</label>
+        <select
+          className="form-select"
+          value={sort}
+          onChange={(e) => {
+            setSort(e.target.value);
+            setPage(1);
+          }}
+        >
+          <option value="">None</option>
+          <option value="name">A-Z</option>
+          <option value="price">Cheapest first</option>
+        </select>
+      </div>
 
+      <div className="mb-3">
+        <label className="form-label">Items per page</label>
+        <select
+          className="form-select"
+          value={limit}
+          onChange={(e) => {
+            setLimit(Number(e.target.value)); //👈change the string to number here
+            setPage(1); //if change the pages must go to first page
+          }}
+        >
+          <option value={5}>5</option>
+          <option value={10}>10</option>
+          <option value={20}>20</option>
+        </select>
+      </div>
+
+      {/* Data Maping  */}
       {loading && <p>Loading plants...</p>}
       {error && <div className="alert alert-danger">{error}</div>}
       {!loading && !error && plants.length === 0 && <p>No plants found.</p>}
@@ -181,6 +218,7 @@ function PlantList() {
           ))}
         </ul>
       )}
+      {/* Pagination  */}
       <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
     </div>
   );
